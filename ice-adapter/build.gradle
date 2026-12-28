@@ -35,11 +35,12 @@ dependencies {
     //implementation 'com.github.jitsi:ice4j:59693a4894'
     //implementation("com.github.Geosearchef:ice4j:52c8e4bcef")
     //implementation 'org.jitsi:ice4j:3.0'
-    implementation 'org.jitsi:ice4j:3.0-64-g27ad37d'
+    implementation 'org.jitsi:ice4j:3.2-34-g03a50eb'
     implementation("com.github.faforever:JJsonRpc:37669e0fed")
+    implementation("com.thetransactioncompany:jsonrpc2-base:2.2.1") // JJsonRpc wants 2.0, which has an outdated json-smart
     implementation("com.google.code.gson:gson:$gsonVersion")
     implementation("com.google.guava:guava:$guavaVersion")
-    implementation("org.slf4j:slf4j-api:1.7.36")
+    implementation("org.slf4j:slf4j-api:2.0.20")
 //    implementation "org.slf4j:slf4j-simple:1.7.25"
     implementation("ch.qos.logback:logback-classic:$logbackVersion")
     implementation("ch.qos.logback:logback-core:$logbackVersion")
