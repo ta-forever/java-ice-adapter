@@ -72,6 +72,11 @@ shadowJar {
         plattformSuffix = "nojfx"
     }
 
+    // Keep our patched copies in src/main/java/org/ice4j, which come first, instead of the ones in ice4j
+    filesMatching('org/ice4j/socket/**') {
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
+
     getArchiveFileName().set("faf-ice-adapter-${version}-${plattformSuffix}.jar")
     manifest {
         attributes 'Main-Class': 'com.faforever.iceadapter.IceAdapter'

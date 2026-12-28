@@ -418,7 +418,7 @@ public class PeerIceModule {
         if (connected && component != null) {
             try {
                 component.getSelectedPair().getIceSocketWrapper().send(new DatagramPacket(data, offset, length, component.getSelectedPair().getRemoteCandidate().getTransportAddress().getAddress(), component.getSelectedPair().getRemoteCandidate().getTransportAddress().getPort()));
-            } catch (IOException e) {
+            } catch (IOException | IllegalArgumentException e) {
                 log.warn(getLogPrefix() + "Failed to send data via ICE", e);
                 onConnectionLost();
             } catch (NullPointerException e) {
