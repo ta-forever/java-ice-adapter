@@ -363,7 +363,7 @@ public class PeerIceModule {
         setState(DISCONNECTED);
 
         if (agent != null) {
-            agent.free();
+            AgentTeardown.free(agent, getLogPrefix());
             agent = null;
             mediaStream = null;
             component = null;
@@ -477,8 +477,9 @@ public class PeerIceModule {
         if(connectivityChecker != null) {
             connectivityChecker.stop();
         }
-        if(agent != null) {
-            agent.free();
+        Agent agentToFree = agent;
+        if(agentToFree != null) {
+            AgentTeardown.free(agentToFree, getLogPrefix());
         }
     }
 
